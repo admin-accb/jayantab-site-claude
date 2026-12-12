@@ -5,6 +5,7 @@ import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import ProsePage from './pages/ProsePage.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Speaking from './pages/Speaking.jsx';
 import { pages } from './content/site.js';
 import researchMd from './content/pages/research.md?raw';
 import writingMd from './content/pages/writing.md?raw';
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/research" element={<ProsePage {...pages.research} markdown={researchMd} showProfiles />} />
           <Route path="/writing" element={<ProsePage {...pages.writing} markdown={writingMd} />} />
+          <Route path="/speaking" element={<Speaking />} />
           <Route path="/still-curious" element={<ProsePage {...pages.stillCurious} markdown={stillCuriousMd} />} />
           {/* Old WordPress addresses */}
           <Route path="/research-2" element={<Navigate to="/research" replace />} />
