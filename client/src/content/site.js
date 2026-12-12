@@ -111,7 +111,7 @@ export const books = [
   { title: 'Englandar Chitthi', cover: `${IMG}/2026/08/9781908368188-764x1024.jpeg`, url: 'https://jayantab.sarma.uk/englandar-chitthi/' },
   { title: 'Udweg Aru Anudweg, Vol. II', cover: `${IMG}/2026/08/9781908368171-695x1024.jpg`, url: 'https://jayantab.sarma.uk/udweg-aru-anudweg-volume-ii/' },
   { title: 'Udweg Aru Anudweg, Vol. I', cover: `${IMG}/2026/08/9781908368164-698x1024.jpg`, url: 'https://jayantab.sarma.uk/udweg-aru-anudweg-volume-i/' },
-  { title: 'Udweg Aru Anudweg, Vol. III', cover: 'https://sarma.uk/wp-content/uploads/2026/08/9781908368157-698x1024.jpg', url: 'https://sarma.uk/udweg-aru-anudweg-volume-iii/' },
+  { title: 'Udweg Aru Anudweg, Vol. III', cover: `${IMG}/2026/08/9781908368157-698x1024.jpg`, url: 'https://jayantab.sarma.uk/udweg-aru-anudweg-volume-iii/' },
   { title: 'Twelve Years a Slave', cover: `${IMG}/2026/08/12-years.jpeg`, url: '' },
 ];
 
