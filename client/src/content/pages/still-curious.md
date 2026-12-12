@@ -379,7 +379,7 @@ And I am still curious.
 
 ## From the archive
 
-- [Jilikani (1982)](https://sarma.uk/wp-content/uploads/2026/08/Jilikani-1982.pdf) (PDF)
-- [Open-Source Northeast, Issue 1](https://sarma.uk/wp-content/uploads/2026/08/OSNE-Issue-1.pdf) (PDF)
+- [Jilikani (1982)](https://jayantab.sarma.uk/wp-content/uploads/2026/08/Jilikani-1982.pdf) (PDF)
+- [Open-Source Northeast, Issue 1](https://jayantab.sarma.uk/wp-content/uploads/2026/08/OSNE-Issue-1.pdf) (PDF)
 - [Open-Source Northeast, Issue 2](https://jayantab.sarma.uk/wp-content/uploads/2026/08/OSNE-Issue-2.pdf) (PDF)
-- [Open-Source Northeast, Issues 3–4](https://sarma.uk/wp-content/uploads/2026/08/OSNE-Issue-3-4.pdf) (PDF)
+- [Open-Source Northeast, Issues 3–4](https://jayantab.sarma.uk/wp-content/uploads/2026/08/OSNE-Issue-3-4.pdf) (PDF)
