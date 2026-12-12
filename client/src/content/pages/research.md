@@ -87,16 +87,30 @@ For a fuller publication record:
 - [ResearchGate](https://www.researchgate.net/profile/Jayanta-Sarma-2) — Publications, conference presentations, posters and other research material.
 - [PubMed](https://pubmed.ncbi.nlm.nih.gov/?term=((Jayanta%20B%20Sarma%5BAuthor%5D)%20OR%20(JB%20Sarma%5BAuthor%5D))%20OR%20(Jayanta%20Biswa%20Sarma%5BAuthor%5D)) — Biomedical publications indexed in the medical literature.
 
-## Selected Work
+## Selected Publications
 
-Rather than reproduce a complete bibliography here, I plan to highlight a small number of papers and projects that represent different stages of my research interests:
+My work has been cited more than 5,400 times (Google Scholar, November 2026; h-index 14). A selection:
 
-- antimicrobial resistance and MRSA;
-- extended-spectrum beta-lactamase-producing organisms;
-- NDM-1 and carbapenem resistance;
-- healthcare-associated infection and screening;
-- antimicrobial stewardship;
-- genomic epidemiology of *Clostridioides difficile*;
-- diagnostic interpretation and the relationship between laboratory evidence and clinical meaning.
+- Kumarasamy KK, Toleman MA, Walsh TR, … Sarma JB, … Woodford N. **The emergence of a new antibiotic resistance mechanism in India, Pakistan, and the UK: a molecular, biological, and epidemiological study.** *The Lancet Infectious Diseases* 2010;10:597–602.
+- Sarma JB, Murray V, McFadden C. **Genomic epidemiology of *Clostridioides difficile* infection: a cgMLST analysis.** *Irish Medical Journal* 2026;119(7):P129.
+- Stone MJ, Swales C, Bond SE, Muthayya P, Sarma JB. **An outbreak of livestock-associated meticillin-resistant *Staphylococcus aureus* (LA-MRSA) clonal complex 398 in a regional burns centre.** *Journal of Hospital Infection* 2022;122:1–8.
+- Aldeyab MA, Bond SE, Conway BR, Lee-Milner J, Sarma JB, Lattyak WJ. **Identifying antibiotic use targets for the management of antibiotic resistance using an extended-spectrum β-lactamase-producing *Escherichia coli* case: a threshold logistic modeling approach.** *Antibiotics* 2022;11(8):1116.
+- Sarma JB, Marshall B, Cleeve V, Tate D, Oswald T, Woolfrey S. **Effects of fluoroquinolone restriction (from 2007 to 2012) on *Clostridium difficile* infections: interrupted time-series analysis.** *Journal of Hospital Infection* 2015;91(1):74–80.
+- Sarma JB, Marshall B, Cleeve V, Tate D, Oswald T, Woolfrey S. **Effects of fluoroquinolone restriction (from 2007 to 2012) on resistance in Enterobacteriaceae: interrupted time-series analysis.** *Journal of Hospital Infection* 2015;91(1):68–73.
+- Sarma JB, Marshall B, Cleeve V, Tate D, Oswald T. **Impact of universal screening on MRSA bacteraemia in a single acute NHS organisation (2006–12): interrupted time-series analysis.** *Antimicrobial Resistance and Infection Control* 2013;2:2.
+- Welfare MR, Lalayiannis LC, Martin KE, Corbett S, Marshall B, Sarma JB. **Comorbidities as predictors of mortality in *Clostridium difficile* infection and derivation of the ARC predictive score.** *Journal of Hospital Infection* 2011;79(4):359–63.
+- Sarma JB, Bhattacharya PK, Kalita D, Rajbangshi M. **Multidrug-resistant Enterobacteriaceae including metallo-β-lactamase producers are predominant pathogens of healthcare-associated infections in an Indian teaching hospital.** *Indian Journal of Medical Microbiology* 2011;29(1):22–7.
+- Sarma JB, Ahmed GU. **Infection control with limited resources: why and how to make it possible?** *Indian Journal of Medical Microbiology* 2010;28:11–16.
 
-A complete publication record is available through the research profiles above.
+## Recent Presentations
+
+- **ESCMID Global 2026, Munich** — *Fall of an epidemic: genomic decay and fitness loss in EMRSA-15 explaining the decline of a dominant UK MRSA clone*; and *Improving diagnostic specificity for* Clostridioides difficile *infection: real-world evaluation of a three-step algorithm incorporating toxin gene PCR in an NHS hospital*.
+- **ASM Microbe 2025, Los Angeles** — *Epidemiology of* C. difficile *infection in Letterkenny University Hospital, Ireland*.
+- **ASM Microbe 2022, Washington DC** — work on COVID-19 testing, including infectiousness assessment using RT-PCR cycle thresholds.
+
+## Professional Writing
+
+- **Clostridioides difficile is not an outbreak problem – it is an antibiotic problem.** *Nursing in Practice Ireland*, May 2026.
+- **Bare above the wrist, bare below the elbow: what two infection prevention phrases taught about the culture of healthcare.** *Nursing in Practice Ireland*, September 2026.
+
+The full publication record is available through the research profiles above.
