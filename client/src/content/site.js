@@ -28,7 +28,7 @@ export const hero = {
   roles: 'Physician · Medical Microbiologist · Writer',
   published: 'Published academically as Jayanta B. Sarma and J. B. Sarma',
   publishedAssamese: '(অসমীয়াত ড° জয়ন্ত বিশ্ব শৰ্মা)',
-  portrait: `${IMG}/2026/09/jbs.png`,
+  portrait: '/images/jbs.png',
 };
 
 export const research = {
