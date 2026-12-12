@@ -336,6 +336,21 @@ main > .section:last-child { border-bottom: 0; }
   .theme-filter button { flex-basis: 100%; border-right: 0; }
 }
 
+
+/* At-a-glance facts under the introduction */
+.hero { border-bottom: 0; padding-bottom: 60px; }
+.credentials { font-family: var(--body); font-size: 15px; letter-spacing: 0.02em; color: var(--soft); }
+.glance {
+  margin: 0 var(--inset); padding: 0 calc(var(--pad) - var(--inset)) 80px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+  border-bottom: 1px solid var(--soft);
+}
+.glance-item { border: 1px solid var(--ink); border-radius: 5px; background: var(--white); padding: 1.2rem 1.3rem; box-shadow: 2px 3px 0 var(--ink); }
+.glance-item strong { display: block; font: 600 30px/1.1 var(--heading); color: var(--blue); margin-bottom: 0.5rem; }
+.glance-item span { font-size: 15px; line-height: 1.45; display: block; }
+@media (max-width: 960px) { .glance { grid-template-columns: 1fr 1fr; padding-bottom: 56px; } .hero { padding-bottom: 40px; } }
+@media (max-width: 560px) { .glance { grid-template-columns: 1fr; } }
+
 /* ---------- Tablet & phone ---------- */
 @media (max-width: 1100px) {
   .nav a { padding: 0 0.7rem; font-size: 16px; }
