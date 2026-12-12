@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import ContactForm from '../components/ContactForm.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import LatestEssays from '../components/LatestEssays.jsx';
-import { hero, research, writing, books, newBooks, projects, contact } from '../content/site.js';
+import { hero, glance, credentials, research, writing, books, newBooks, projects, contact } from '../content/site.js';
 import { themes, speakingIntro } from '../content/speaking.js';
 
 function BookStrip() {
@@ -43,10 +43,21 @@ export default function Home() {
             <em>{hero.roles}</em>
             <br />
             {hero.published} <span lang="as">{hero.publishedAssamese}</span>
+            <br />
+            <span className="credentials">{credentials}</span>
           </p>
           <Link to="/#contact" className="btn">Let’s Connect</Link>
         </div>
         <img className="portrait" src={hero.portrait} alt="Portrait of Dr Jayanta Biswa Sarma" />
+      </section>
+
+      <section className="glance" aria-label="At a glance">
+        {glance.map((g) => (
+          <div key={g.figure} className="glance-item">
+            <strong>{g.figure}</strong>
+            <span>{g.text}</span>
+          </div>
+        ))}
       </section>
 
       <section id="research" className="section split">
