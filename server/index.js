@@ -39,7 +39,22 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
     return res.status(400).json({ error: 'Please enter a message (up to 5,000 characters).' });
   }
 
-  const text = `From: ${name.slice(0, 200) || '(no name)'} <${email}>\n\n${message}`;
+  const clip = (v, n = 300) => String(v || '').slice(0, n).trim();
+  const isInvite = req.body.kind === 'speaking';
+  const details = isInvite
+    ? [
+        ['Organisation', clip(req.body.organisation)],
+        ['Event', clip(req.body.event)],
+        ['Date(s)', clip(req.body.eventDate)],
+        ['Location', clip(req.body.location)],
+        ['Topic', clip(req.body.topic)],
+        ['Format', clip(req.body.format)],
+        ['Audience', clip(req.body.audience)],
+      ]
+        .map(([k, v]) => `${k}: ${v || '—'}`)
+        .join('\n') + '\n\n'
+    : '';
+  const text = `${isInvite ? 'SPEAKING INVITATION\n\n' : ''}From: ${name.slice(0, 200) || '(no name)'} <${email}>\n\n${details}${message}`;
 
   try {
     if (transporter) {
@@ -47,7 +62,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
         from: process.env.MAIL_FROM || process.env.SMTP_USER,
         to: process.env.CONTACT_TO,
         replyTo: email,
-        subject: `Website message from ${name.slice(0, 100) || email}`,
+        subject: `${isInvite ? 'Speaking invitation' : 'Website message'} from ${name.slice(0, 100) || email}`,
         text,
       });
     } else {
@@ -59,6 +74,52 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
     res.status(500).json({ error: 'Sorry, the message could not be sent. Please try again later.' });
   }
 });
+
+// Latest Substack essays, cached for an hour. Returns { items: [] } if the feed is unreachable.
+const FEED_URL = process.env.SUBSTACK_FEED || 'https://jayantabsarma.substack.com/feed';
+let essayCache = { at: 0, items: [] };
+
+function decodeEntities(str) {
+  return str
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
+
+function parseFeed(xml) {
+  const tag = (block, name) => {
+    const m = block.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
+    return m ? decodeEntities(m[1]).trim() : '';
+  };
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 6).map(([, block]) => {
+    const date = new Date(tag(block, 'pubDate'));
+    return {
+      title: tag(block, 'title'),
+      link: tag(block, 'link'),
+      summary: tag(block, 'description').replace(/<[^>]+>/g, '').slice(0, 200),
+      date: isNaN(date) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+    };
+  }).filter((i) => i.title && i.link.startsWith('https://'));
+}
+
+app.get('/api/essays', async (req, res) => {
+  if (Date.now() - essayCache.at < 60 * 60 * 1000 && essayCache.items.length) {
+    return res.json({ items: essayCache.items });
+  }
+  try {
+    const r = await fetch(FEED_URL, { signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error(`Feed returned ${r.status}`);
+    const items = parseFeed(await r.text());
+    essayCache = { at: Date.now(), items };
+    res.json({ items });
+  } catch (err) {
+    console.error('Could not load Substack feed:', err.message);
+    res.json({ items: essayCache.items });
+  }
+});
+
+module.exports.parseFeed = parseFeed;
 
 // In production, serve the built React app from client/dist.
 const dist = path.join(__dirname, '..', 'client', 'dist');
