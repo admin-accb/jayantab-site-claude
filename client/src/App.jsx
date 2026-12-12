@@ -3,10 +3,12 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
-import Research from './pages/Research.jsx';
-import Writing from './pages/Writing.jsx';
-import StillCurious from './pages/StillCurious.jsx';
+import ProsePage from './pages/ProsePage.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { pages } from './content/site.js';
+import researchMd from './content/pages/research.md?raw';
+import writingMd from './content/pages/writing.md?raw';
+import stillCuriousMd from './content/pages/still-curious.md?raw';
 
 // Scroll to an in-page anchor (/#contact) or to the top on page change.
 function ScrollManager() {
@@ -23,21 +25,21 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <>
+    <div className="frame">
       <ScrollManager />
       <Header />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/research" element={<Research />} />
-          <Route path="/writing" element={<Writing />} />
-          <Route path="/still-curious" element={<StillCurious />} />
-          {/* Old WordPress address */}
+          <Route path="/research" element={<ProsePage {...pages.research} markdown={researchMd} showProfiles />} />
+          <Route path="/writing" element={<ProsePage {...pages.writing} markdown={writingMd} />} />
+          <Route path="/still-curious" element={<ProsePage {...pages.stillCurious} markdown={stillCuriousMd} />} />
+          {/* Old WordPress addresses */}
           <Route path="/research-2" element={<Navigate to="/research" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
