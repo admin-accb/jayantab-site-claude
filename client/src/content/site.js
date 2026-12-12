@@ -34,6 +34,16 @@ export const hero = {
   portrait: '/images/jbs.png',
 };
 
+// Facts shown under the introduction (from the CV, November 2026). Update the citation count occasionally.
+export const glance = [
+  { figure: '20+ years', text: 'as a consultant medical microbiologist in the NHS (England) and the HSE (Ireland)' },
+  { figure: 'NDM-1', text: 'Co-author of the 2010 Lancet Infectious Diseases study that described the emergence of NDM-1 resistance' },
+  { figure: '5,400+', text: 'citations of my research on Google Scholar (h-index 14, November 2026)' },
+  { figure: 'AIIMS', text: 'Visiting Faculty in Microbiology, All India Institute of Medical Sciences, Guwahati' },
+];
+
+export const credentials = 'MBBS · MSc · MSc (Genomics) · PhD · FRCPath · FHEA · DipHIC · DipMedEd';
+
 export const research = {
   kicker: 'Clinical questions, wider systems.',
   title: 'Research',
