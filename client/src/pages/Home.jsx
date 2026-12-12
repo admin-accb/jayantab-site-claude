@@ -1,100 +1,108 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import ContactForm from '../components/ContactForm.jsx';
-import { person, researchSummary, writingChannels, books, projects } from '../content/site.js';
+import SectionTitle from '../components/SectionTitle.jsx';
+import { hero, research, writing, books, projects, contact } from '../content/site.js';
 
-function Portrait() {
-  const [failed, setFailed] = useState(false);
-  if (failed) return <div className="portrait portrait-fallback" aria-hidden="true">JBS</div>;
-  return <img className="portrait" src={person.photo} alt={person.name} onError={() => setFailed(true)} />;
+function BookStrip() {
+  const strip = useRef(null);
+  const scroll = (dir) => {
+    const el = strip.current;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
+  };
+  return (
+    <div className="book-strip-wrap">
+      <button className="strip-arrow left" onClick={() => scroll(-1)} aria-label="Previous books">‹</button>
+      <div className="book-strip" ref={strip}>
+        {books.map((b) => {
+          const img = <img src={b.cover} alt={b.title} loading="lazy" />;
+          return b.url ? (
+            <a key={b.title} href={b.url} className="book" title={b.title}>{img}</a>
+          ) : (
+            <span key={b.title} className="book" title={b.title}>{img}</span>
+          );
+        })}
+      </div>
+      <button className="strip-arrow right" onClick={() => scroll(1)} aria-label="More books">›</button>
+    </div>
+  );
 }
 
 export default function Home() {
   return (
     <>
-      <section id="about" className="hero">
-        <div className="container hero-inner">
-          <div>
-            <p className="kicker">{person.roles}</p>
-            <h1>{person.name}</h1>
-            <p className="tagline">{person.tagline}</p>
-            {person.bio.map((p) => (
-              <p key={p} className="lead">{p}</p>
-            ))}
-            <p className="muted small">{person.alsoAs}</p>
-            <div className="actions">
-              <Link to="/#contact" className="btn">Let’s connect</Link>
-              <Link to="/writing" className="btn btn-ghost">Read my writing</Link>
-            </div>
-          </div>
-          <Portrait />
+      <section id="about" className="hero section">
+        <div className="hero-text">
+          <h1 className="hero-heading">{hero.heading}</h1>
+          <p>{hero.bio}</p>
+          <p className="signature">
+            {hero.signature}
+            <br />
+            <em>{hero.roles}</em>
+            <br />
+            {hero.published} <span lang="as">{hero.publishedAssamese}</span>
+          </p>
+          <Link to="/#contact" className="btn">Let’s Connect</Link>
+        </div>
+        <img className="portrait" src={hero.portrait} alt="Portrait of Dr Jayanta Biswa Sarma" />
+      </section>
+
+      <section id="research" className="section split">
+        <div className="split-left">
+          <SectionTitle kicker={research.kicker} title={research.title} />
+          {research.intro.map((p) => <p key={p}>{p}</p>)}
+          <Link to="/research" className="btn">Explore My Research →</Link>
+        </div>
+        <div className="split-right accordion">
+          {research.areas.map((a, i) => (
+            <details key={a.title} open={i === 0} name="research-areas">
+              <summary>{a.title}</summary>
+              <div className="accordion-body">
+                <p>{a.text}</p>
+                <p className="themes">{a.themes}</p>
+              </div>
+            </details>
+          ))}
         </div>
       </section>
 
-      <section id="research" className="section">
-        <div className="container">
-          <p className="kicker">{researchSummary.kicker}</p>
-          <h2>{researchSummary.title}</h2>
-          <div className="grid">
-            {researchSummary.items.map((i) => (
-              <article key={i.title} className="card">
-                <h3>{i.title}</h3>
-                <p>{i.text}</p>
-              </article>
-            ))}
+      <section id="writing" className="section">
+        <SectionTitle kicker={writing.kicker} title={writing.title} />
+        <p>{writing.intro}</p>
+        {writing.channels.map((c) => (
+          <div key={c.title} className="channel">
+            <h3 className="label">{c.title}</h3>
+            <p>{c.text}</p>
+            <a href={c.link.url} target="_blank" rel="noopener noreferrer" className="text-link">{c.link.label} →</a>
           </div>
-          <Link to="/research" className="more">Explore my research →</Link>
-        </div>
+        ))}
+        <Link to="/writing" className="btn">Explore All Writing →</Link>
       </section>
-
-      <section id="writing" className="section alt">
-        <div className="container">
-          <p className="kicker">Writing</p>
-          <h2>Writing across languages and ideas</h2>
-          <div className="grid grid-2">
-            {writingChannels.map((c) => (
-              <article key={c.title} className="card">
-                <h3>{c.title}</h3>
-                <p>{c.text}</p>
-                <a href={c.link.url} target="_blank" rel="noopener noreferrer" className="more">
-                  {c.link.label} →
-                </a>
-              </article>
-            ))}
-          </div>
-          <h3 className="subhead">Books and translations</h3>
-          <ul className="book-chips">
-            {books.filter((b) => b.type !== 'forthcoming').map((b) => (
-              <li key={b.title}>{b.title}</li>
-            ))}
-          </ul>
-          <Link to="/writing" className="more">Explore all writing →</Link>
-        </div>
-      </section>
+      <BookStrip />
+      <hr className="rule" />
 
       <section id="projects" className="section">
-        <div className="container">
-          <p className="kicker">{projects.kicker}</p>
-          <h2>{projects.title}</h2>
-          <div className="grid">
-            {projects.items.map((p) => (
-              <article key={p.title} className="card">
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-                {p.url && (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="more">Visit →</a>
-                )}
-              </article>
-            ))}
-          </div>
-        </div>
+        <SectionTitle kicker={projects.kicker} title={projects.title} />
+        <p>{projects.intro}</p>
+        <ol className="project-timeline">
+          {projects.items.map((p) => (
+            <li key={p.title}>
+              <h3 className="label">{p.title}</h3>
+              <span className="dot" aria-hidden="true" />
+              <p>{p.text}</p>
+              {p.url && <a className="text-link" href={p.url} target="_blank" rel="noopener noreferrer">Visit →</a>}
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section id="contact" className="section alt">
-        <div className="container narrow">
-          <p className="kicker">Contact</p>
-          <h2>Get in touch</h2>
-          <p>For enquiries about writing, research, speaking, civic initiatives or collaboration.</p>
+      <section id="contact" className="section split">
+        <div className="split-left">
+          <SectionTitle kicker={contact.kicker} title={contact.title} />
+          {contact.text.map((p) => <p key={p}>{p}</p>)}
+          <span className="contact-arrow" aria-hidden="true">⟶</span>
+        </div>
+        <div className="split-right">
           <ContactForm />
         </div>
       </section>
