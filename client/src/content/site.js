@@ -10,6 +10,8 @@ export const site = {
   logo: `${IMG}/2026/08/cropped-ChatGPT-Image-Aug-21-2026-11_24_05-AM-300x61.png`,
   linkedin: 'https://www.linkedin.com/in/jayanta-b-sarma-aa49bb284/',
   facebook: 'https://www.facebook.com/jayanta.b.sarma',
+  substack: 'https://jayantabsarma.substack.com/',
+  indiaTodayNE: 'https://www.indiatodayne.in/author/dr-jayanta-biswa-sarma',
 };
 
 export const nav = [
@@ -17,6 +19,7 @@ export const nav = [
   { to: '/#research', label: 'Research' },
   { to: '/#writing', label: 'Writing' },
   { to: '/#projects', label: 'Projects' },
+  { to: '/speaking', label: 'Speaking' },
   { to: '/#contact', label: 'Contact' },
   { to: '/still-curious', label: 'Curiosity' },
 ];
@@ -85,7 +88,7 @@ export const writing = {
     {
       title: 'Commentary',
       text: 'Columns examining institutions, politics, public reasoning and the changing Northeast.',
-      link: { label: 'Read on India Today NE', url: 'https://www.indiatodayne.in/' }, // TODO: your author page
+      link: { label: 'Read on India Today NE', url: 'https://www.indiatodayne.in/author/dr-jayanta-biswa-sarma' },
     },
   ],
 };
@@ -102,17 +105,45 @@ export const books = [
   { title: 'Twelve Years a Slave', cover: `${IMG}/2026/08/12-years.jpeg`, url: '' },
 ];
 
-// TODO: the current WordPress site still shows template text for these four projects.
-// Replace each `text` with a real description.
+// New and forthcoming books (no covers yet). Add `url` when a book is available to buy.
+export const newBooks = [
+  { title: 'Beyond the Positive Test', note: 'COVID-19, laboratory evidence and what a positive test actually meant', url: '' },
+  { title: 'Still Underestimating the Human Mind', note: 'Human intelligence in the age of AI', url: '' },
+  { title: 'Still Curious', note: 'An archival biography of curiosity, experiments and consequence', url: '/still-curious' },
+  { title: 'Assam: History and Heritage', note: 'From antiquity to colonial modernity', url: '' },
+  { title: 'Burhi Aair Sadhu — Grandmother’s Tales', note: 'Lakshminath Bezbarooa’s classic, illustrated English translation', url: '' },
+];
+
+// Project descriptions. Please check each against your own records before publishing.
 export const projects = {
   kicker: 'Civic & institutional work.',
   title: 'Projects',
   intro: 'Much of my engagement with Assam has taken place through healthcare, education, and community initiatives rather than commentary alone.',
   items: [
-    { title: 'Assam Healthcare', text: 'Short description of the Assam Healthcare cooperative and my role in it.', url: '' },
-    { title: 'NECEF', text: 'Short description of NECEF.', url: '' },
-    { title: 'Shikhsa Sansad', text: 'Short description of Shikhsa Sansad.', url: '' },
-    { title: 'Community Capacity', text: 'Community capacity building in Northeast India through ACCB.', url: 'https://accb.org.uk/' },
+    {
+      title: 'Assam Healthcare',
+      tag: 'Cooperative medicine',
+      text: 'The Assam Healthcare Co-operative Society, a citizen-driven, non-profit cooperative I initiated, offering members affordable healthcare through partner hospitals, health camps and information.',
+      url: 'https://assamhealthcare.coop/',
+    },
+    {
+      title: 'NECEF',
+      tag: 'Youth & education',
+      text: 'Northeast Child Education Foundation and allied mentoring work, encouraging curiosity, life skills and wider horizons among students in Northeast India.',
+      url: '',
+    },
+    {
+      title: 'Shikhsa Sansad',
+      tag: 'Learning & reasoning',
+      text: 'Conversations on education beyond rote learning: critical thinking, reasoning with evidence and the habits of independent thought.',
+      url: '',
+    },
+    {
+      title: 'Community Capacity',
+      tag: 'UK charity',
+      text: 'Trustee of the Alliance for Community Capacity Building in Northeast India (ACCB), a UK registered charity, and its publishing arm, ACCB Publishing.',
+      url: 'https://accb.org.uk/',
+    },
   ],
 };
 
