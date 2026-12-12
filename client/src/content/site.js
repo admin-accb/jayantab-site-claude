@@ -1,79 +1,63 @@
-// All site text lives here. Edit this file to change what the site says —
-// no component code needs to change.
-//
-// NOTE: The text below is a first draft based on the current WordPress site.
-// Replace it with your own exact wording where it matters.
+// Home-page text, links and images. Edit this file to change what the home page says.
+// The long inner pages are Markdown files in ./pages/ (research.md, writing.md, still-curious.md).
 
-export const person = {
+// IMAGES: these currently load from the WordPress site. Before WordPress is switched off,
+// copy the files from wp-content/uploads into client/public/images/ and change IMG to '/images'.
+const IMG = 'https://jayantab.sarma.uk/wp-content/uploads';
+
+export const site = {
   name: 'Dr Jayanta Biswa Sarma',
-  roles: 'Physician · Medical microbiologist · Writer',
-  alsoAs: 'Also published as Jayanta B. Sarma and J. B. Sarma',
-  tagline: 'A quiet space for reflection, public life and civic renewal.',
-  bio: [
-    'Trained in medicine and research, I try to bring the same standards of evidence to writing about institutions and public life.',
-    'Complete neutrality is impossible, so I aim instead to make my assumptions visible — and to revise them when the evidence asks me to.',
-  ],
-  photo: '/images/jbs.png', // copy your headshot into client/public/images/
+  logo: `${IMG}/2026/08/cropped-ChatGPT-Image-Aug-21-2026-11_24_05-AM-300x61.png`,
+  linkedin: 'https://www.linkedin.com/in/jayanta-b-sarma-aa49bb284/',
+  facebook: 'https://www.facebook.com/jayanta.b.sarma',
 };
 
-export const social = [
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/jayanta-b-sarma-aa49bb284/' },
-  { label: 'Facebook', url: 'https://www.facebook.com/jayanta.b.sarma' },
-  { label: 'Substack', url: 'https://jayantabsarma.substack.com/' },
-  // { label: 'X', url: 'https://x.com/your-handle' },
+export const nav = [
+  { to: '/#about', label: 'About' },
+  { to: '/#research', label: 'Research' },
+  { to: '/#writing', label: 'Writing' },
+  { to: '/#projects', label: 'Projects' },
+  { to: '/#contact', label: 'Contact' },
+  { to: '/still-curious', label: 'Curiosity' },
 ];
 
-export const researchSummary = {
-  kicker: 'Research',
-  title: 'Clinical questions, wider systems',
-  items: [
-    {
-      title: 'Antimicrobial resistance',
-      text: 'MRSA, ESBL-producing organisms, carbapenem resistance and NDM-1 — and the selective pressures, including antibiotic use, that drive them.',
-    },
-    {
-      title: 'Infection & transmission',
-      text: 'Colonisation, transmission, infection prevention and healthcare-associated infection.',
-    },
-    {
-      title: 'Diagnostics & clinical evidence',
-      text: 'How a microbiological result should be interpreted in its clinical context.',
-    },
-    {
-      title: 'Genomics, ecology & systems',
-      text: 'Genomic epidemiology and microbial ecology to understand infection as a system, including C. difficile.',
-    },
-  ],
+export const hero = {
+  heading: 'A Quiet Space for Reflection, Public Life, and Civic Renewal.',
+  bio: 'My professional life began in medicine and scientific research, where claims are expected to stand up to evidence rather than allegiance. I try to bring the same discipline to writing about institutions, society and public life, recognising that complete neutrality is impossible, while making one’s assumptions visible and remaining willing to revise them.',
+  signature: '— Dr Jayanta Biswa Sarma',
+  roles: 'Physician · Medical Microbiologist · Writer',
+  published: 'Published academically as Jayanta B. Sarma and J. B. Sarma',
+  publishedAssamese: '(অসমীয়াত ড° জয়ন্ত বিশ্ব শৰ্মা)',
+  portrait: `${IMG}/2026/09/jbs.png`,
 };
 
-export const researchPage = {
-  intro:
-    'Antimicrobial stewardship is not only about using fewer antibiotics; it is about understanding what antibiotic use does biologically — to patients, to microbial communities and to institutions.',
-  sections: [
+export const research = {
+  kicker: 'Clinical questions, wider systems.',
+  title: 'Research',
+  intro: [
+    'My research has grown from the practical problems of clinical microbiology: infection, antimicrobial resistance, diagnostics, hospital transmission and the interpretation of laboratory evidence.',
+    'Much of it has been collaborative and applied, shaped by questions arising in real healthcare settings. Over time, those questions have led me increasingly toward the wider systems around infection—how organisms circulate, how antibiotics alter microbial ecology, and how evidence becomes clinical practice.',
+  ],
+  areas: [
     {
-      title: 'Infection, colonisation and transmission',
-      text: 'Healthcare-associated infection, screening, colonisation, infection prevention and the investigation of suspected transmission in hospitals. The presence of an organism does not prove disease, and similar isolates do not prove transmission.',
-      themes: ['Healthcare-associated infection', 'Infection prevention', 'Colonisation', 'Screening', 'Transmission', 'Epidemiology'],
+      title: 'Antimicrobial Resistance',
+      text: 'Antimicrobial resistance has been a recurring theme throughout my work, from MRSA and ESBL-producing organisms to carbapenem resistance and NDM-1. My interest extends beyond individual resistant organisms to the selective pressures that produce them: antibiotic use, prescribing behaviour, microbial ecology and the consequences of antimicrobial exposure.',
+      themes: 'AMR · MRSA · ESBL · NDM-1 · antimicrobial stewardship',
     },
     {
-      title: 'Diagnostics and the meaning of a result',
-      text: 'A test can be technically accurate and still be misread clinically. What a positive result means depends on prevalence, symptoms, timing and why the test was done — something COVID-19 made visible, but which applies across diagnostic medicine.',
-      themes: ['Diagnostic interpretation', 'Clinical microbiology', 'Laboratory evidence', 'Uncertainty', 'Detection versus disease'],
+      title: 'Infection & Transmission',
+      text: 'Hospital infection is rarely explained by a single organism, route or failure. My work has examined colonisation, transmission, infection prevention and the epidemiology of healthcare-associated infection, with an emphasis on understanding how patients, organisms, treatment and the hospital environment interact.',
+      themes: 'Healthcare-Associated Infection · Infection Prevention · Transmission · Colonisation · Epidemiology',
     },
     {
-      title: 'Genomic epidemiology',
-      text: 'Recent work uses whole-genome sequencing to investigate Clostridioides difficile infection. Cases in the same hospital at similar times are not necessarily linked by recent transmission — which changes the causal picture.',
-      themes: ['Whole-genome sequencing', 'C. difficile', 'Transmission analysis', 'Molecular epidemiology'],
+      title: 'Diagnostics & Clinical Evidence',
+      text: 'A laboratory result is not the same thing as a diagnosis. A continuing strand of my work concerns how microbiological evidence should be interpreted in its clinical and epidemiological context, particularly where detection, colonisation, persistence or low-prevalence testing can make apparently simple results difficult to interpret.',
+      themes: 'Diagnostic Interpretation · Laboratory Evidence · Screening · Clinical Microbiology · Uncertainty',
     },
     {
-      title: 'Microbial ecology and antibiotic pressure',
-      text: 'Infection is partly an ecological problem. Antibiotics reshape microbial communities, which matters especially for C. difficile. How many “infection-control problems” are really downstream effects of antimicrobial ecology?',
-      themes: ['Microbial ecology', 'Antibiotic pressure', 'Dysbiosis', 'Ecological selection'],
-    },
-    {
-      title: 'Systems thinking in clinical microbiology',
-      text: 'Organisms, patients, clinicians, laboratories and institutions interact. Each step — result, treatment, ecology, policy, screening category — may be reasonable alone and still produce unexpected effects together. Infection is both biological and organisational.',
-      themes: [],
+      title: 'Genomics, Ecology & Systems',
+      text: 'More recently, my interests have moved towards genomic epidemiology and the wider ecology of infection. This includes using genomic tools to understand transmission, while also asking broader questions about how antibiotics reshape microbial populations, how organisms coexist and compete, and why infection is often better understood as a system than as an isolated event.',
+      themes: 'Genomic Epidemiology · Microbial Ecology · C. difficile · Population Dynamics · Systems Thinking',
     },
   ],
   profiles: [
@@ -87,70 +71,66 @@ export const researchPage = {
   ],
 };
 
-export const writingChannels = [
-  {
-    title: 'Essays',
-    text: 'Long-form essays on society, philosophy, technology, medicine and contemporary life.',
-    link: { label: 'Read on Substack', url: 'https://jayantabsarma.substack.com/' },
-  },
-  {
-    title: 'Commentary',
-    text: 'Columns on institutions, politics and the Northeast.',
-    link: { label: 'Read on India Today NE', url: 'https://www.indiatodayne.in/' }, // TODO: link to your author page
-  },
-];
-
-// type: 'essays' | 'translation' | 'forthcoming'
-export const books = [
-  { title: 'Udweg Aru Anudweg, Vol. I', native: 'উদ্বেগ আৰু অনুদ্বেগ', type: 'essays', note: 'Assamese essays, 2012–2017', url: '' },
-  { title: 'Udweg Aru Anudweg, Vol. II', native: 'উদ্বেগ আৰু অনুদ্বেগ', type: 'essays', note: 'Assamese essays, 2018–2025', url: '' },
-  { title: 'Udweg Aru Anudweg, Vol. III', native: 'উদ্বেগ আৰু অনুদ্বেগ', type: 'essays', note: 'Essays on COVID-19', url: '' },
-  { title: 'Englandar Chitthi', native: 'ইংলেণ্ডৰ চিঠি', type: 'essays', note: 'Letters from England — Britain seen alongside Assam and India', url: '' },
-  { title: 'Siddhartha', native: 'সিদ্ধাৰ্থ', type: 'translation', note: 'Hermann Hesse, translated into Assamese', url: '' },
-  { title: "Gulliver's Travels", native: 'গালিভাৰ্চ ট্ৰেভেল্চ', type: 'translation', note: 'Jonathan Swift, translated into Assamese', url: '' },
-  { title: 'Twelve Years a Slave', native: 'বাৰ বছৰ এজন দাস', type: 'translation', note: 'Solomon Northup, translated into Assamese', url: '' },
-  { title: 'Beyond the Positive Test', type: 'forthcoming', note: 'COVID-19 and what a positive test actually meant', url: '' },
-  { title: 'Assam: History and Heritage', type: 'forthcoming', note: 'Assam as a historical process, not a fixed identity', url: '' },
-];
-
-export const writingPage = {
-  title: 'Things I have found worth looking at',
-  intro: [
-    'These books grew out of medicine, Assam, literature, history, philosophy and living between societies.',
-    'A recurring interest runs through them: the gap between what seems true and what can reasonably be said to be true.',
-  ],
-  closing: 'Taken together, they are records of an ongoing curiosity.',
-};
-
-// TODO: replace these one-line descriptions with your own.
-export const projects = {
-  kicker: 'Projects',
-  title: 'Civic & institutional work',
-  items: [
-    { title: 'Assam Healthcare', text: 'Short description of the Assam Healthcare cooperative and your role.', url: '' },
-    { title: 'NECEF', text: 'Short description of NECEF.', url: '' },
-    { title: 'Shiksha Sansad', text: 'Short description of Shiksha Sansad.', url: '' },
-    { title: 'Community capacity', text: 'Work with ACCB on community capacity building in Northeast India.', url: 'https://accb.org.uk/' },
-  ],
-};
-
-export const stillCurious = {
-  title: 'Still Curious',
+export const writing = {
+  kicker: 'Writing across languages & ideas.',
+  title: 'Writing',
   intro:
-    'A personal archive of curiosity, experiments and failures — and of learning to let go of outcomes.',
-  chapters: [
-    { title: 'Early curiosity', text: 'An interest in artificial intelligence on leaving school, and visits to a computing college in Assam as a medical student.' },
-    { title: 'Manchester', text: 'Shared university computer clusters during the MSc — and an idea of shared technological capability.' },
-    { title: 'Newcastle', text: 'A Fujitsu desktop, a dial-up line, and the first Assamese websites: Purbabharati.org and AssamChronicle.com.' },
-    { title: 'Open-Source Northeast', text: 'A magazine published through Prag Foundation from 2007, on open-source software and the move from an information society to a knowledge society.' },
-    { title: 'Open Institute', text: 'A 2014 attempt to bring ECDL digital-literacy certification to Assam, which did not take hold.' },
+    'I began writing in Assamese and continue to write in both Assamese and English. The subjects have widened over time—medicine, institutions, technology, philosophy, history, and public life—but the impulse remains the same: to follow a question far enough to see where the simple explanation begins to fail. Some of this work takes the form of books and translations. Increasingly, I also write essays for a wider readership.',
+  channels: [
+    {
+      title: 'Essays',
+      text: 'Long-form essays on society, philosophy, technology, medicine and contemporary life.',
+      link: { label: 'Read on Substack', url: 'https://jayantabsarma.substack.com/' },
+    },
+    {
+      title: 'Commentary',
+      text: 'Columns examining institutions, politics, public reasoning and the changing Northeast.',
+      link: { label: 'Read on India Today NE', url: 'https://www.indiatodayne.in/' }, // TODO: your author page
+    },
   ],
-  lesson:
-    'Technology can remove technical barriers, but community, trust and commitment have to be built by people — and outcomes are never fully in our control.',
-  archive: [
-    { label: 'Jilikani (1982)', url: 'https://sarma.uk/wp-content/uploads/2026/08/Jilikani-1982.pdf' },
-    { label: 'Open-Source Northeast, Issue 1', url: 'https://sarma.uk/wp-content/uploads/2026/08/OSNE-Issue-1.pdf' },
-    { label: 'Open-Source Northeast, Issue 2', url: 'https://jayantab.sarma.uk/wp-content/uploads/2026/08/OSNE-Issue-2.pdf' },
-    { label: 'Open-Source Northeast, Issues 3–4', url: 'https://sarma.uk/wp-content/uploads/2026/08/OSNE-Issue-3-4.pdf' },
+};
+
+// Book covers shown in the scrolling strip. `url` is where a cover links to.
+// TODO: the current links point to WordPress pages — swap in KDP / shop links when ready.
+export const books = [
+  { title: 'Siddhartha', cover: `${IMG}/2026/08/Sidhartha.jpeg`, url: 'https://jayantab.sarma.uk/siddhartha-an-indian-tale/' },
+  { title: "Gulliver's Travels", cover: `${IMG}/2026/08/Gullivers.jpeg`, url: 'https://jayantab.sarma.uk/gullivers-travels/' },
+  { title: 'Englandar Chitthi', cover: `${IMG}/2026/08/9781908368188-764x1024.jpeg`, url: 'https://jayantab.sarma.uk/englandar-chitthi/' },
+  { title: 'Udweg Aru Anudweg, Vol. II', cover: `${IMG}/2026/08/9781908368171-695x1024.jpg`, url: 'https://jayantab.sarma.uk/udweg-aru-anudweg-volume-ii/' },
+  { title: 'Udweg Aru Anudweg, Vol. I', cover: `${IMG}/2026/08/9781908368164-698x1024.jpg`, url: 'https://jayantab.sarma.uk/udweg-aru-anudweg-volume-i/' },
+  { title: 'Udweg Aru Anudweg, Vol. III', cover: 'https://sarma.uk/wp-content/uploads/2026/08/9781908368157-698x1024.jpg', url: 'https://sarma.uk/udweg-aru-anudweg-volume-iii/' },
+  { title: 'Twelve Years a Slave', cover: `${IMG}/2026/08/12-years.jpeg`, url: '' },
+];
+
+// TODO: the current WordPress site still shows template text for these four projects.
+// Replace each `text` with a real description.
+export const projects = {
+  kicker: 'Civic & institutional work.',
+  title: 'Projects',
+  intro: 'Much of my engagement with Assam has taken place through healthcare, education, and community initiatives rather than commentary alone.',
+  items: [
+    { title: 'Assam Healthcare', text: 'Short description of the Assam Healthcare cooperative and my role in it.', url: '' },
+    { title: 'NECEF', text: 'Short description of NECEF.', url: '' },
+    { title: 'Shikhsa Sansad', text: 'Short description of Shikhsa Sansad.', url: '' },
+    { title: 'Community Capacity', text: 'Community capacity building in Northeast India through ACCB.', url: 'https://accb.org.uk/' },
   ],
+};
+
+export const contact = {
+  kicker: 'Continue the conversation.',
+  title: 'Contact',
+  text: [
+    'For enquiries about my writing, research, speaking, or civic initiatives—or to explore a collaboration—please get in touch.',
+    'I read messages personally and will respond when I can.',
+  ],
+};
+
+export const pages = {
+  research: { kicker: 'Clinical questions, wider systems.', title: 'Research' },
+  writing: { kicker: 'Writing across languages & ideas.', title: 'Things I Have Found Worth Looking At' },
+  stillCurious: {
+    kicker: 'Curiosity, work and consequence.',
+    title: 'Still Curious',
+    subtitle: 'A personal archive of curiosity, experiments, failures, persistence—and learning to let go of the result',
+  },
 };
