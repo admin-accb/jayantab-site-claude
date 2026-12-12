@@ -133,7 +133,7 @@ export const projects = {
     {
       title: 'Assam Healthcare',
       tag: 'Cooperative medicine',
-      text: 'The Assam Healthcare Co-operative Society, a citizen-driven, non-profit cooperative I initiated, offering members affordable healthcare through partner hospitals, health camps and information.',
+      text: 'The Assam Healthcare Co-operative Society, a citizen-driven, non-profit healthcare cooperative, of which I was founding Vice-Chairman and am now Chairman. It offers members affordable healthcare through partner hospitals, health camps and information.',
       url: 'https://assamhealthcare.coop/',
     },
     {
