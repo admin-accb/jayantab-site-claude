@@ -2,7 +2,9 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import ContactForm from '../components/ContactForm.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
-import { hero, research, writing, books, projects, contact } from '../content/site.js';
+import LatestEssays from '../components/LatestEssays.jsx';
+import { hero, research, writing, books, newBooks, projects, contact } from '../content/site.js';
+import { themes, speakingIntro } from '../content/speaking.js';
 
 function BookStrip() {
   const strip = useRef(null);
@@ -76,9 +78,23 @@ export default function Home() {
             <a href={c.link.url} target="_blank" rel="noopener noreferrer" className="text-link">{c.link.label} →</a>
           </div>
         ))}
+        <LatestEssays />
         <Link to="/writing" className="btn">Explore All Writing →</Link>
       </section>
       <BookStrip />
+      <div className="new-books">
+        <h3 className="label">New &amp; forthcoming books</h3>
+        <ul>
+          {newBooks.map((b) => (
+            <li key={b.title}>
+              {b.url ? (
+                b.url.startsWith('/') ? <Link to={b.url}><strong>{b.title}</strong></Link> : <a href={b.url} target="_blank" rel="noopener noreferrer"><strong>{b.title}</strong></a>
+              ) : <strong>{b.title}</strong>}
+              <span>{b.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
       <hr className="rule" />
 
       <section id="projects" className="section">
@@ -89,11 +105,31 @@ export default function Home() {
             <li key={p.title}>
               <h3 className="label">{p.title}</h3>
               <span className="dot" aria-hidden="true" />
+              {p.tag && <p className="project-tag">{p.tag}</p>}
               <p>{p.text}</p>
               {p.url && <a className="text-link" href={p.url} target="_blank" rel="noopener noreferrer">Visit →</a>}
             </li>
           ))}
         </ol>
+      </section>
+
+      <section id="speaking" className="section">
+        <SectionTitle kicker={speakingIntro.kicker} title={speakingIntro.title} />
+        <p>{speakingIntro.lead}</p>
+        <div className="theme-cards">
+          {themes.map((t, i) => (
+            <Link key={t.id} to="/speaking" className="theme-card">
+              <span className="kicker">Theme {String(i + 1).padStart(2, '0')}</span>
+              <h3>{t.label}</h3>
+              <p>{t.summary}</p>
+              <ul>{t.talks.map((k) => <li key={k.title}>{k.title}</li>)}</ul>
+            </Link>
+          ))}
+        </div>
+        <div className="actions">
+          <Link to="/speaking" className="btn">Speaking Themes &amp; Talks →</Link>
+          <Link to="/speaking#invite" className="btn btn-ghost">Invite Me to Speak</Link>
+        </div>
       </section>
 
       <section id="contact" className="section split">
