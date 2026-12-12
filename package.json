@@ -2,11 +2,13 @@
   "name": "jayantab-site",
   "private": true,
   "description": "Personal website of Dr Jayanta B. Sarma — React (Vite) client + Node/Express server",
+  "main": "app.js",
   "scripts": {
+    "postinstall": "npm --prefix server install --omit=dev && npm --prefix client install --include=dev && npm --prefix client run build",
     "install:all": "npm --prefix client install && npm --prefix server install",
     "dev:client": "npm --prefix client run dev",
     "dev:server": "npm --prefix server run dev",
-    "build": "npm --prefix client install && npm --prefix client run build && npm --prefix server install",
-    "start": "npm --prefix server start"
+    "build": "npm install",
+    "start": "node app.js"
   }
 }
