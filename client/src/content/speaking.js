@@ -31,7 +31,7 @@ export const themes = [
       {
         title: 'Living with Antimicrobial Resistance',
         summary:
-          'From MRSA and ESBL-producing organisms to carbapenem resistance and NDM-1, resistance is shaped by the pressures we create. This talk looks beyond individual “superbugs” to prescribing behaviour, microbial ecology and the systems that sustain resistance.',
+          'From MRSA and ESBL-producing organisms to carbapenem resistance and NDM-1—whose emergence I helped describe in The Lancet Infectious Diseases in 2010—resistance is shaped by the pressures we create. This talk looks beyond individual “superbugs” to prescribing behaviour, microbial ecology and the systems that sustain resistance, drawing on two decades of stewardship work in NHS and Irish hospitals.',
         takeaways: [
           'Resistance as an ecological consequence, not only a laboratory finding',
           'What antimicrobial stewardship really means in practice',
@@ -39,6 +39,18 @@ export const themes = [
         ],
         audiences: ['Hospitals & health boards', 'Medical & pharmacy audiences', 'Public health authorities'],
         formats: ['Keynote', 'Lecture', 'Panel'],
+      },
+      {
+        title: 'C. difficile Is an Antibiotic Problem, Not an Outbreak Problem',
+        summary:
+          'Hospitals often treat Clostridioides difficile as a question of transmission and cleaning. Genomic epidemiology tells a different story: many cases are not linked by recent transmission at all. Drawing on fluoroquinolone-restriction studies and recent cgMLST work, this talk shows why stewardship and the gut microbiome sit at the centre of prevention.',
+        takeaways: [
+          'What genomics reveals about apparent outbreaks',
+          'How antibiotic restriction changed C. difficile rates in practice',
+          'Diagnostic stewardship: testing the right patients in the right way',
+        ],
+        audiences: ['Infection prevention teams', 'Hospital clinicians & managers', 'Microbiology & pharmacy audiences'],
+        formats: ['Lecture', 'Seminar', 'Grand round'],
       },
     ],
   },
@@ -50,7 +62,7 @@ export const themes = [
       {
         title: 'Why Good Intentions Produce Unexpected Consequences',
         summary:
-          'A laboratory result influences a clinician; treatment alters microbial ecology; policies change behaviour; screening creates categories that administrations then act on. Each step may be sensible alone. This talk uses infection as a case study in how organisations produce outcomes nobody intended.',
+          'A laboratory result influences a clinician; treatment alters microbial ecology; policies change behaviour; screening creates categories that administrations then act on. Each step may be sensible alone. Drawing on my years as a Director of Infection Prevention and Control and as a lead consultant during COVID-19, this talk uses infection as a case study in how organisations produce outcomes nobody intended.',
         takeaways: [
           'Thinking in systems rather than blaming individual events',
           'How categories and targets can obscure what they were meant to clarify',
@@ -152,11 +164,32 @@ export const themes = [
 // Only list talks that can be documented. Add new ones at the top.
 export const pastTalks = [
   {
+    date: 'April 2026',
+    title: 'Fall of an Epidemic: Genomic Decay and Fitness Loss in EMRSA-15',
+    host: 'ESCMID Global 2026, Munich',
+    audience: 'International scientific congress (presentation)',
+    url: '',
+  },
+  {
+    date: '2025',
+    title: 'Epidemiology of C. difficile Infection in Letterkenny University Hospital, Ireland',
+    host: 'ASM Microbe 2025, Los Angeles',
+    audience: 'International scientific meeting (presentation)',
+    url: '',
+  },
+  {
     date: '4 February 2025',
     title: 'Bayes’ Theorem – Interpreting Diagnostic Tests',
     host: 'Nalbari Medical College & Hospital, Assam',
     audience: 'Faculty and residents',
     url: 'https://nalbarimch.assam.gov.in/events/scientific-talk-bayes-theorem-interpreting-diagnostic-test',
+  },
+  {
+    date: '2011',
+    title: 'Interrupted Time-Series Analysis of Infection Control Interventions to Reduce MRSA Bacteraemia',
+    host: 'ICAAC 2011, Chicago',
+    audience: 'Oral presentation',
+    url: '',
   },
 ];
 
@@ -169,4 +202,4 @@ export const formats = [
 
 // For programme notes and introductions. Keep this factual.
 export const organiserBio =
-  'Dr Jayanta B. Sarma is a consultant medical microbiologist in the UK’s National Health Service and a writer in English and Assamese. His work spans antimicrobial resistance, infection prevention and the interpretation of diagnostic evidence. In Assam he initiated the Assam Healthcare Co-operative Society, a citizen-driven, non-profit healthcare cooperative, and he is a trustee of the Alliance for Community Capacity Building in Northeast India (ACCB). His books include three volumes of Assamese essays and Assamese translations of Siddhartha, Gulliver’s Travels and Twelve Years a Slave. He writes on Substack and for India Today NE.';
+  'Dr Jayanta B. Sarma (MBBS, MSc, PhD, FRCPath, FHEA) is a senior consultant medical microbiologist with more than two decades of consultant experience in the NHS in England and the HSE in Ireland, and Visiting Faculty in Microbiology at the All India Institute of Medical Sciences, Guwahati. He co-authored the 2010 Lancet Infectious Diseases study describing the emergence of the NDM-1 resistance mechanism, and his work on antimicrobial resistance, stewardship, infection prevention and C. difficile has been cited more than 5,400 times. He has served as a Director of Infection Prevention and Control, led a hospital microbiology service through COVID-19, and was a Training Programme Director and Joint Head of the School of Laboratory Medicine in the North East of England. In Assam he initiated the Assam Healthcare Co-operative Society, and he is a trustee of ACCB, a UK charity for Northeast India. He writes in English and Assamese, with books of essays, three literary translations, and a Substack.';
