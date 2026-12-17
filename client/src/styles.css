@@ -201,6 +201,10 @@ main > .section:last-child { border-bottom: 0; }
 .book-brief { font-size: 16px; margin: 0.7rem 0 0.9rem; }
 .book-stores { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
 .book-stores .text-link { font-size: 15px; }
+.book-stores .btn { text-transform: none; }
+.india-note { border-left: 4px solid var(--blue); background: var(--tint); padding: 1rem 1.3rem; margin: 0 0 2rem; font-size: 15px; max-width: 80ch; }
+.india-note strong { color: var(--ink); font-family: var(--heading); }
+.india-note p { margin: 0.4rem 0 0; }
 .books-footnote { margin-top: 3rem; font-size: 15px; color: var(--muted); }
 @media (max-width: 560px) {
   .book-card { grid-template-columns: 110px 1fr; gap: 1rem; }
