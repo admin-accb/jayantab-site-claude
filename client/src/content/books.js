@@ -2,8 +2,8 @@
 //
 // Covers: put a JPG in client/public/images/books/ named after the book's id
 // (for example images/books/still-curious.jpg). The site uses that file when it
-// exists. Otherwise it uses `coverFallback` (the Google Play cover, where the
-// book is on Play), and failing that it draws a simple text cover.
+// exists. Otherwise it uses `coverFallback` (the Amazon or Google Play cover),
+// and failing that it draws a simple text cover.
 //
 // stores: one entry per shop. Add more (Amazon.in, Amazon.com, Apple Books…)
 // in the same form when needed.
@@ -18,6 +18,7 @@ const amazon = (asin) => [
 ];
 // Google Play Books: `id` is the book's Play id (from its Play page address).
 const play = (id) => ({ label: 'Google Play Books', url: `https://play.google.com/store/books/details?id=${id}` });
+const amazonCover = (id) => `https://m.media-amazon.com/images/I/${encodeURIComponent(id)}._SL800_.jpg`;
 const playCover = (id) => `https://play.google.com/books/publisher/content/images/frontcover/${id}?fife=w400-h600`;
 
 export const booksIntro = {
@@ -52,6 +53,7 @@ export const catalogue = [
     subtitle: 'A Life Between Evidence, Action and Inquiry',
     brief: 'An archival biography of a life of professional engagement, civic action and intellectual curiosity, drawing on documentary records, correspondence and accumulated reflections.',
     stores: [...amazon('B0HWL7C3DL')],
+    coverFallback: amazonCover('71PDLmJ824L'),
     more: { label: 'Explore the archive', url: '/still-curious' },
   },
   {
@@ -61,6 +63,7 @@ export const catalogue = [
     subtitle: 'Human Intelligence in the Age of AI',
     brief: 'Human intelligence, consciousness and knowledge, and the arrival of artificial intelligence, with today’s technology brought into conversation with philosophical inquiry.',
     stores: [...amazon('B0HTKGKSFB')],
+    coverFallback: amazonCover('61jJyEB2jHL'),
   },
   {
     id: 'assam-history-and-heritage',
@@ -69,6 +72,7 @@ export const catalogue = [
     subtitle: 'From Antiquity to Colonial Modernity',
     brief: 'Assam’s historical evolution, cultural inheritance and civilisational heritage, from antiquity to the colonial era.',
     stores: [...amazon('B0HW4ZD2YJ')],
+    coverFallback: amazonCover('81tHeMP77OL'),
   },
   {
     id: 'beyond-the-positive-test',
@@ -77,6 +81,7 @@ export const catalogue = [
     subtitle: 'A Microbiologist’s Journey Through COVID-19, Uncertainty and Clinical Judgement',
     brief: 'A microbiologist’s reflection on diagnostic evidence, uncertainty and clinical judgement during the pandemic, drawing on work in England’s NHS and reflections on Assam.',
     stores: [...amazon('B0HW4Z3Y81')],
+    coverFallback: amazonCover('61LK+V4Wx1L'),
   },
   {
     id: 'burhi-aair-sadhu',
