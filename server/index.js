@@ -124,7 +124,9 @@ module.exports.parseFeed = parseFeed;
 // In production, serve the built React app from client/dist.
 const dist = path.join(__dirname, '..', 'client', 'dist');
 app.use(express.static(dist));
-app.get(/^(?!\/api).*/, (req, res, next) => {
+// Page addresses get the React app; a missing file (anything ending in .jpg,
+// .pdf, .js…) gets a plain 404 so browsers know it isn't there.
+app.get(/^(?!\/api)(?!.*\.[A-Za-z0-9]{2,5}$).*/, (req, res, next) => {
   res.sendFile(path.join(dist, 'index.html'), (err) => err && next());
 });
 
