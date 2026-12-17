@@ -18,6 +18,7 @@ export const nav = [
   { to: '/#about', label: 'About' },
   { to: '/#research', label: 'Research' },
   { to: '/#writing', label: 'Writing' },
+  { to: '/books', label: 'Books' },
   { to: '/#projects', label: 'Projects' },
   { to: '/speaking', label: 'Speaking' },
   { to: '/#contact', label: 'Contact' },
@@ -103,26 +104,7 @@ export const writing = {
   ],
 };
 
-// Book covers shown in the scrolling strip. `url` is where a cover links to.
-// TODO: the current links point to WordPress pages — swap in KDP / shop links when ready.
-export const books = [
-  { title: 'Siddhartha', cover: `${IMG}/2026/08/Sidhartha.jpeg`, url: 'https://jayantab.sarma.uk/siddhartha-an-indian-tale/' },
-  { title: "Gulliver's Travels", cover: `${IMG}/2026/08/Gullivers.jpeg`, url: 'https://jayantab.sarma.uk/gullivers-travels/' },
-  { title: 'Englandar Chitthi', cover: `${IMG}/2026/08/9781908368188-764x1024.jpeg`, url: 'https://jayantab.sarma.uk/englandar-chitthi/' },
-  { title: 'Udweg Aru Anudweg, Vol. II', cover: `${IMG}/2026/08/9781908368171-695x1024.jpg`, url: 'https://jayantab.sarma.uk/udweg-aru-anudweg-volume-ii/' },
-  { title: 'Udweg Aru Anudweg, Vol. I', cover: `${IMG}/2026/08/9781908368164-698x1024.jpg`, url: 'https://jayantab.sarma.uk/udweg-aru-anudweg-volume-i/' },
-  { title: 'Udweg Aru Anudweg, Vol. III', cover: `${IMG}/2026/08/9781908368157-698x1024.jpg`, url: 'https://jayantab.sarma.uk/udweg-aru-anudweg-volume-iii/' },
-  { title: 'Twelve Years a Slave', cover: `${IMG}/2026/08/12-years.jpeg`, url: '' },
-];
-
-// New and forthcoming books (no covers yet). Add `url` when a book is available to buy.
-export const newBooks = [
-  { title: 'Beyond the Positive Test', note: 'COVID-19, laboratory evidence and what a positive test actually meant', url: '' },
-  { title: 'Still Underestimating the Human Mind', note: 'Human intelligence in the age of AI', url: '' },
-  { title: 'Still Curious', note: 'An archival biography of curiosity, experiments and consequence', url: '/still-curious' },
-  { title: 'Assam: History and Heritage', note: 'From antiquity to colonial modernity', url: '' },
-  { title: 'Burhi Aair Sadhu — Grandmother’s Tales', note: 'Lakshminath Bezbarooa’s classic, illustrated English translation', url: '' },
-];
+// Books are listed in content/books.js.
 
 // Project descriptions. Please check each against your own records before publishing.
 export const projects = {
