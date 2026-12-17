@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import ContactForm from '../components/ContactForm.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
 import LatestEssays from '../components/LatestEssays.jsx';
-import { hero, glance, credentials, research, writing, books, newBooks, projects, contact } from '../content/site.js';
+import BookCover from '../components/BookCover.jsx';
+import { catalogue } from '../content/books.js';
+import { hero, glance, credentials, research, writing, projects, contact } from '../content/site.js';
 import { themes, speakingIntro } from '../content/speaking.js';
 
 function BookStrip() {
@@ -16,14 +18,11 @@ function BookStrip() {
     <div className="book-strip-wrap">
       <button className="strip-arrow left" onClick={() => scroll(-1)} aria-label="Previous books">‹</button>
       <div className="book-strip" ref={strip}>
-        {books.map((b) => {
-          const img = <img src={b.cover} alt={b.title} loading="lazy" />;
-          return b.url ? (
-            <a key={b.title} href={b.url} className="book" title={b.title}>{img}</a>
-          ) : (
-            <span key={b.title} className="book" title={b.title}>{img}</span>
-          );
-        })}
+        {catalogue.map((b) => (
+          <Link key={b.id} to={`/books#${b.id}`} className="book" title={b.subtitle && /[\u0980-\u09FF]/.test(b.title) ? b.subtitle : b.title}>
+            <BookCover book={b} />
+          </Link>
+        ))}
       </div>
       <button className="strip-arrow right" onClick={() => scroll(1)} aria-label="More books">›</button>
     </div>
@@ -93,18 +92,8 @@ export default function Home() {
         <Link to="/writing" className="btn">Explore All Writing →</Link>
       </section>
       <BookStrip />
-      <div className="new-books">
-        <h3 className="label">New &amp; forthcoming books</h3>
-        <ul>
-          {newBooks.map((b) => (
-            <li key={b.title}>
-              {b.url ? (
-                b.url.startsWith('/') ? <Link to={b.url}><strong>{b.title}</strong></Link> : <a href={b.url} target="_blank" rel="noopener noreferrer"><strong>{b.title}</strong></a>
-              ) : <strong>{b.title}</strong>}
-              <span>{b.note}</span>
-            </li>
-          ))}
-        </ul>
+      <div className="books-more">
+        <Link to="/books" className="btn">See All Books →</Link>
       </div>
       <hr className="rule" />
 
