@@ -9,7 +9,14 @@
 // in the same form when needed.
 
 const WP = 'https://jayantab.sarma.uk/wp-content/uploads';
-const amazon = (asin) => ({ label: 'Amazon Kindle', url: `https://www.amazon.co.uk/dp/${asin}` });
+// Kindle editions use the same ASIN on every Amazon store.
+// Amazon.in stops selling Kindle e-books after 26 February 2027, so its button
+// disappears automatically from 27 February 2027 (see `until`).
+const amazon = (asin) => [
+  { label: 'Kindle · Amazon.co.uk', url: `https://www.amazon.co.uk/dp/${asin}` },
+  { label: 'Kindle · Amazon.com', url: `https://www.amazon.com/dp/${asin}` },
+  { label: 'Kindle · Amazon.in', url: `https://www.amazon.in/dp/${asin}`, until: '2027-02-27' },
+];
 const play = (isbn) => ({ label: 'Google Play Books', url: `https://play.google.com/store/search?q=${isbn}&c=books` });
 
 export const booksIntro = {
@@ -17,6 +24,16 @@ export const booksIntro = {
   title: 'Books',
   text: 'Books in English and Assamese: original work, edited histories and translations in both directions, bringing world literature to Assamese readers and Assamese literature to a wider readership. All are published by ACCB Publishing, an independent publishing initiative based in the United Kingdom.',
   publisher: { label: 'ACCB Publishing', url: 'https://publishing.accb.org.uk/' },
+};
+
+// Shown above the English books. Review after 27 February 2027.
+export const indiaNote = {
+  title: 'Readers in India',
+  text: [
+    'Amazon is closing the Kindle Store on Amazon.in. Kindle e-books can be bought there until 26 February 2027; from 27 February 2027, readers in India buy Kindle e-books on Amazon.com instead, which is already possible now.',
+    'Use the Amazon.com button. The book arrives in your usual Kindle app or device, and books you have already bought stay in your library. UPI is not accepted on Amazon.com, so you will need a card that works for online payments abroad.',
+    'Burhi Aair Sadhu and all the Assamese titles are also on Google Play Books, which accepts Indian payment methods.',
+  ],
 };
 
 export const bookGroups = [
@@ -33,7 +50,7 @@ export const catalogue = [
     title: 'Still Curious',
     subtitle: 'A Life Between Evidence, Action and Inquiry',
     brief: 'An archival biography of a life of professional engagement, civic action and intellectual curiosity, drawing on documentary records, correspondence and accumulated reflections.',
-    stores: [amazon('B0HWL7C3DL')],
+    stores: [...amazon('B0HWL7C3DL')],
     more: { label: 'Explore the archive', url: '/still-curious' },
   },
   {
@@ -42,7 +59,7 @@ export const catalogue = [
     title: 'Still Underestimating the Human Mind',
     subtitle: 'Human Intelligence in the Age of AI',
     brief: 'Human intelligence, consciousness and knowledge, and the arrival of artificial intelligence, with today’s technology brought into conversation with philosophical inquiry.',
-    stores: [amazon('B0HTKGKSFB')],
+    stores: [...amazon('B0HTKGKSFB')],
   },
   {
     id: 'assam-history-and-heritage',
@@ -50,7 +67,7 @@ export const catalogue = [
     title: 'Assam: History and Heritage',
     subtitle: 'From Antiquity to Colonial Modernity',
     brief: 'Assam’s historical evolution, cultural inheritance and civilisational heritage, from antiquity to the colonial era.',
-    stores: [amazon('B0HW4ZD2YJ')],
+    stores: [...amazon('B0HW4ZD2YJ')],
   },
   {
     id: 'beyond-the-positive-test',
@@ -58,7 +75,7 @@ export const catalogue = [
     title: 'Beyond the Positive Test',
     subtitle: 'A Microbiologist’s Journey Through COVID-19, Uncertainty and Clinical Judgement',
     brief: 'A microbiologist’s reflection on diagnostic evidence, uncertainty and clinical judgement during the pandemic, drawing on work in England’s NHS and reflections on Assam.',
-    stores: [amazon('B0HW4Z3Y81')],
+    stores: [...amazon('B0HW4Z3Y81')],
   },
   {
     id: 'burhi-aair-sadhu',
@@ -67,7 +84,7 @@ export const catalogue = [
     subtitle: 'Grandmother’s Tales',
     credit: 'Lakshminath Bezbarua · translated by Dhritiman B. Sarma',
     brief: 'An illustrated English translation of Bezbarua’s celebrated collection of Assamese folktales, taking a classic of Assamese literature to an international readership.',
-    stores: [amazon('B0HTK82D65'), play('9781908368690')],
+    stores: [...amazon('B0HTK82D65'), play('9781908368690')],
   },
 
   // ---------------- Original Assamese writings ----------------
