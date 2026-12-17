@@ -2,13 +2,12 @@
 //
 // Covers: put a JPG in client/public/images/books/ named after the book's id
 // (for example images/books/still-curious.jpg). The site uses that file when it
-// exists. Otherwise it uses `coverFallback` (if given), and failing that it
-// draws a simple text cover so the page never shows a broken image.
+// exists. Otherwise it uses `coverFallback` (the Google Play cover, where the
+// book is on Play), and failing that it draws a simple text cover.
 //
 // stores: one entry per shop. Add more (Amazon.in, Amazon.com, Apple Books…)
 // in the same form when needed.
 
-const WP = 'https://jayantab.sarma.uk/wp-content/uploads';
 // Kindle editions use the same ASIN on every Amazon store.
 // Amazon.in stops selling Kindle e-books after 26 February 2027, so its button
 // disappears automatically from 27 February 2027 (see `until`).
@@ -17,7 +16,9 @@ const amazon = (asin) => [
   { label: 'Kindle · Amazon.com', url: `https://www.amazon.com/dp/${asin}` },
   { label: 'Kindle · Amazon.in', url: `https://www.amazon.in/dp/${asin}`, until: '2027-02-27' },
 ];
-const play = (isbn) => ({ label: 'Google Play Books', url: `https://play.google.com/store/search?q=${isbn}&c=books` });
+// Google Play Books: `id` is the book's Play id (from its Play page address).
+const play = (id) => ({ label: 'Google Play Books', url: `https://play.google.com/store/books/details?id=${id}` });
+const playCover = (id) => `https://play.google.com/books/publisher/content/images/frontcover/${id}?fife=w400-h600`;
 
 export const booksIntro = {
   kicker: 'ACCB Publishing',
@@ -84,7 +85,8 @@ export const catalogue = [
     subtitle: 'Grandmother’s Tales',
     credit: 'Lakshminath Bezbarua · translated by Dhritiman B. Sarma',
     brief: 'An illustrated English translation of Bezbarua’s celebrated collection of Assamese folktales, taking a classic of Assamese literature to an international readership.',
-    stores: [...amazon('B0HTK82D65'), play('9781908368690')],
+    stores: [...amazon('B0HTK82D65'), play('_Bw2EgAAQBAJ')],
+    coverFallback: playCover('_Bw2EgAAQBAJ'),
   },
 
   // ---------------- Original Assamese writings ----------------
@@ -92,37 +94,37 @@ export const catalogue = [
     id: 'englander-chitthi',
     group: 'assamese',
     title: 'ইংলেণ্ডৰ চিঠি',
-    subtitle: 'Englander Chitthi: A Decade in Letters',
+    subtitle: 'Englander Chitthi: A Decade in Letters — A Conversation with the Young and the World',
     brief: 'A decade of letters and reflections written from England.',
-    stores: [play('9781908368652')],
-    coverFallback: `${WP}/2026/08/9781908368188-764x1024.jpeg`,
+    stores: [play('zU4WEgAAQBAJ')],
+    coverFallback: playCover('zU4WEgAAQBAJ'),
   },
   {
     id: 'udweg-aru-anudweg-1',
     group: 'assamese',
     title: 'উদ্বেগ আৰু অনুদ্বেগ',
-    subtitle: 'Udweg Aru Anudweg, Volume I',
-    brief: 'Essays and observations on society, institutions and contemporary life, 2012–2017.',
-    stores: [play('9781908368461')],
-    coverFallback: `${WP}/2026/08/9781908368164-698x1024.jpg`,
+    subtitle: 'Udweg Aru Anudweg, Volume I: Essays on Evidence, Ethics and Public Reasoning (2012–2017)',
+    brief: 'Essays on evidence, ethics and public reasoning in Assamese life, 2012–2017.',
+    stores: [play('92g-EgAAQBAJ')],
+    coverFallback: playCover('92g-EgAAQBAJ'),
   },
   {
     id: 'udweg-aru-anudweg-2',
     group: 'assamese',
     title: 'উদ্বেগ আৰু অনুদ্বেগ',
-    subtitle: 'Udweg Aru Anudweg, Volume II',
-    brief: 'Essays and observations on society, institutions and contemporary life, 2018–2025.',
-    stores: [play('9781908368478')],
-    coverFallback: `${WP}/2026/08/9781908368171-695x1024.jpg`,
+    subtitle: 'Udweg Aru Anudweg, Volume II: Essays on Evidence, Society and Institutional Trust (2018–2025)',
+    brief: 'Essays on evidence, society and trust in institutions, 2018–2025.',
+    stores: [play('NWk-EgAAQBAJ')],
+    coverFallback: playCover('NWk-EgAAQBAJ'),
   },
   {
     id: 'udweg-aru-anudweg-3',
     group: 'assamese',
     title: 'উদ্বেগ আৰু অনুদ্বেগ',
-    subtitle: 'Udweg Aru Anudweg, Volume III',
-    brief: 'Writings from the COVID-19 pandemic: evidence, public health and public life in a time of uncertainty.',
-    stores: [play('9781908368454')],
-    coverFallback: `${WP}/2026/08/9781908368157-698x1024.jpg`,
+    subtitle: 'Udweg Aru Anudweg, Volume III: The COVID-19 Saga — Illusion and Reality (2020–2023)',
+    brief: 'Writings from the COVID-19 pandemic, 2020–2023: evidence, public health and public life in a time of uncertainty.',
+    stores: [play('nWk-EgAAQBAJ')],
+    coverFallback: playCover('nWk-EgAAQBAJ'),
   },
 
   // ---------------- World literature in Assamese translation ----------------
@@ -133,8 +135,8 @@ export const catalogue = [
     subtitle: 'Siddhartha: An Indian Tale',
     credit: 'Hermann Hesse',
     brief: 'Hesse’s novel of a young man’s search for self-knowledge in the time of the Buddha, in a new Assamese translation.',
-    stores: [play('9781908368492')],
-    coverFallback: `${WP}/2026/08/Sidhartha.jpeg`,
+    stores: [play('en0-EgAAQBAJ')],
+    coverFallback: playCover('en0-EgAAQBAJ'),
   },
   {
     id: 'gullivers-travels',
@@ -143,8 +145,8 @@ export const catalogue = [
     subtitle: 'Gulliver’s Travels',
     credit: 'Jonathan Swift',
     brief: 'Swift’s satirical voyages to Lilliput, Brobdingnag and beyond, in a new Assamese translation.',
-    stores: [play('9781908368485')],
-    coverFallback: `${WP}/2026/08/Gullivers.jpeg`,
+    stores: [play('630-EgAAQBAJ')],
+    coverFallback: playCover('630-EgAAQBAJ'),
   },
   {
     id: 'twelve-years-a-slave',
@@ -153,7 +155,7 @@ export const catalogue = [
     subtitle: 'Twelve Years a Slave',
     credit: 'Solomon Northup',
     brief: 'Northup’s memoir of being kidnapped and held in slavery in the American South, in a new Assamese translation.',
-    stores: [play('9781908368447')],
-    coverFallback: `${WP}/2026/08/12-years.jpeg`,
+    stores: [play('W34-EgAAQBAJ')],
+    coverFallback: playCover('W34-EgAAQBAJ'),
   },
 ];
