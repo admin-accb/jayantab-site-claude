@@ -23,6 +23,7 @@ export const series = [
     book: { label: 'Udweg Aru Anudweg, Volume I', to: '/books#udweg-aru-anudweg-1' },
     episodes: [
       {
+        video: '625DwG-7Z2Q',
         date: 'January 2010',
         title: 'Hospital infection, hand hygiene and clinical governance',
         context: 'The first programme, recorded in the same session as the next and broadcast separately. I had then been working in England for about twelve years as a consultant clinical microbiologist and clinical lecturer at Newcastle University.',
@@ -36,6 +37,7 @@ export const series = [
         relevance: 'Patient safety and infection prevention are now core expectations of any health system; in 2009 they were barely discussed in Assam. Much of the agenda set out here is still unfinished.',
       },
       {
+        video: '971Ld7r8r_4',
         date: 'January 2010',
         title: 'The social cost of development',
         titleAs: 'উন্নয়নৰ সামাজিক মূল্য',
@@ -50,6 +52,7 @@ export const series = [
         relevance: 'The debates about growth and wellbeing, public health systems and open access to knowledge have only grown since 2010.',
       },
       {
+        video: 'Ntxoq-f9nx0',
         date: 'October 2010',
         title: 'Antibiotic-resistant bacteria',
         titleAs: 'এন্টিবায়টিক প্ৰতিৰোধী বেক্টেৰীয়া',
@@ -63,6 +66,7 @@ export const series = [
         relevance: 'Antimicrobial resistance is now ranked among the greatest threats to global health. This conversation records an early public account of it in Assamese, at the moment the issue broke.',
       },
       {
+        video: 'zKjpoPMraIo',
         date: 'December 2013',
         title: 'Five stages of self-actualisation',
         titleAs: 'আত্মোৎকৰ্ষৰ ৫টা পৰ্যায়',
@@ -76,6 +80,7 @@ export const series = [
         relevance: 'Questions of motivation, civic responsibility and public service run through the essays that followed.',
       },
       {
+        video: 'n52X6jUvyU8',
         date: 'March 2014',
         title: 'Our health policy is far too medicine-centred',
         titleAs: 'আমাৰ দেশৰ স্বাস্থ্যনীতি খুউব বেছি পৰিমাণে ঔষধকেন্দ্ৰিক',
@@ -89,6 +94,7 @@ export const series = [
         relevance: 'The social determinants of health, safe water and the rise of non-communicable disease are at the centre of health policy today.',
       },
       {
+        video: 'gdep7mtf5cw',
         date: 'August 2014',
         title: 'Mental nourishment for young Assamese readers',
         context: 'The sixth conversation, about “Baar Oath” (বাৰ ওঠৰ), the magazine for teenagers I edited from England, then in its sixth issue with 25,000 copies.',
