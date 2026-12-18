@@ -181,7 +181,7 @@ main > .section:last-child { border-bottom: 0; }
 .tc-author { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
 
 /* Books page */
-.books-intro { max-width: 60ch; }
+.books-intro { max-width: none; }
 .books-jump { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin: 1rem 0 0.5rem; font-weight: 700; font-size: 16px; }
 .books-jump a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--blue); }
 .books-jump a:hover { color: var(--blue); }
