@@ -15,12 +15,16 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Email is only sent if SMTP settings are present in .env.
 // Without them, messages are printed to the console (useful in development).
+// SMTP_HOST=localhost (port 25) uses the mail server on this same machine; its
+// certificate is issued for the server's public name, so it is not checked locally.
+const isLocalMail = ['localhost', '127.0.0.1', '::1'].includes(process.env.SMTP_HOST);
 const transporter = process.env.SMTP_HOST
   ? nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT || 587),
       secure: Number(process.env.SMTP_PORT) === 465,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      ...(process.env.SMTP_USER ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } } : {}),
+      ...(isLocalMail ? { tls: { rejectUnauthorized: false } } : {}),
     })
   : null;
 
