@@ -21,6 +21,7 @@ export const nav = [
   { to: '/books', label: 'Books' },
   { to: '/#projects', label: 'Projects' },
   { to: '/speaking', label: 'Speaking' },
+  { to: '/conversations', label: 'Conversations' },
   { to: '/#contact', label: 'Contact' },
   { to: '/still-curious', label: 'Curiosity' },
 ];
