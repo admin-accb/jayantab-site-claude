@@ -227,7 +227,7 @@ main > .section:last-child { border-bottom: 0; }
 .episode p { font-size: 16px; }
 .episode .video-frame { margin: 1rem 0 0; }
 @media (max-width: 860px) { .series-top { grid-template-columns: 1fr; } }
-.india-note { border-left: 4px solid var(--blue); background: var(--tint); padding: 1rem 1.3rem; margin: 0 0 2rem; font-size: 15px; max-width: 80ch; }
+.india-note { border-left: 4px solid var(--blue); background: var(--tint); padding: 1rem 1.3rem; margin: 0 0 2rem; font-size: 15px; }
 .india-note strong { color: var(--ink); font-family: var(--heading); }
 .india-note p { margin: 0.4rem 0 0; }
 .books-footnote { margin-top: 3rem; font-size: 15px; color: var(--muted); }
