@@ -13,19 +13,19 @@ export const series = [
     id: 'with-homen-borgohain',
     title: 'With Homen Borgohain',
     titleAs: 'হোমেন বৰগোহাঞিৰ সৈতে মুখামুখি',
-    meta: 'News Live · six conversations, 2009–2014 · in Assamese',
+    meta: 'News Live · six programmes, 2010–2014 · in Assamese',
     playlist: 'PL5z4G6jtSfBpYnxIAR6hq7IzE8KRaYB99',
     intro: [
       'Homen Borgohain (1932–2021) was one of the defining figures of modern Assamese letters: novelist, essayist, editor and one of Assam’s most influential journalists. In his later years he hosted a conversation programme on News Live, “Homen Borgohainor Xoite Mukhamukhi” (Face to Face with Homen Borgohain).',
-      'Between 2009 and 2014 he invited me to the studio six times. The conversations began with hospital infection and patient safety and widened, visit by visit, into the social cost of development, antibiotic resistance, motivation and civic life, health policy, and the education of young Assamese readers. He was a demanding, generous interviewer: curious, sceptical, willing to provoke, and always pressing for what an idea would mean in Assam.',
+      'Between 2010 and 2014 he invited me to his studio for six programmes. The conversations began with hospital infection and patient safety and widened, visit by visit, into the social cost of development, antibiotic resistance, motivation and civic life, health policy, and the education of young Assamese readers. He was a demanding, generous interviewer: curious, sceptical, willing to provoke, and always pressing for what an idea would mean in Assam.',
       'Written versions of all six conversations appear in the “আলাপ-আলোচনা” section of Udweg Aru Anudweg, Volume I, transcribed by Jahnavi Bhuyan and Anamitra Gogoi.',
     ],
     book: { label: 'Udweg Aru Anudweg, Volume I', to: '/books#udweg-aru-anudweg-1' },
     episodes: [
       {
-        date: '19 June 2009',
+        date: 'January 2010',
         title: 'Hospital infection, hand hygiene and clinical governance',
-        context: 'The first conversation, recorded when I had been working in England for about twelve years as a consultant clinical microbiologist and clinical lecturer at Newcastle University.',
+        context: 'The first programme, recorded in the same session as the next and broadcast separately. I had then been working in England for about twelve years as a consultant clinical microbiologist and clinical lecturer at Newcastle University.',
         summary: [
           'How common hospital-acquired infection is, and why patients who are older, immunocompromised or fitted with devices are most at risk.',
           'Hand hygiene as the single most effective safeguard, the WHO “Clean Care is Safer Care” campaign, and why cleanliness depends on awareness more than money.',
@@ -39,7 +39,7 @@ export const series = [
         date: 'January 2010',
         title: 'The social cost of development',
         titleAs: 'উন্নয়নৰ সামাজিক মূল্য',
-        context: 'Borgohain asked what the West’s prosperity has cost its people, and whether Assam can take the gains without the losses.',
+        context: 'The second programme from the same studio session. Borgohain asked what the West’s prosperity has cost its people, and whether Assam can take the gains without the losses.',
         summary: [
           'Family breakdown, loneliness, violence and suicide in rich societies, and Gandhi’s “be the change you wish to see”.',
           'Duty to elderly parents, and what India should keep from its own traditions.',
@@ -89,7 +89,7 @@ export const series = [
         relevance: 'The social determinants of health, safe water and the rise of non-communicable disease are at the centre of health policy today.',
       },
       {
-        date: '8 August 2014',
+        date: 'August 2014',
         title: 'Mental nourishment for young Assamese readers',
         context: 'The sixth conversation, about “Baar Oath” (বাৰ ওঠৰ), the magazine for teenagers I edited from England, then in its sixth issue with 25,000 copies.',
         summary: [
