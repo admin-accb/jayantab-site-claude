@@ -1,5 +1,7 @@
-require('dotenv').config();
 const path = require('path');
+// Settings can come from Plesk's environment variables, or from a .env file in the
+// application root (next to app.js) or in server/. The file is never committed.
+require('dotenv').config({ path: [path.join(__dirname, '..', '.env'), path.join(__dirname, '.env')], quiet: true });
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const nodemailer = require('nodemailer');
