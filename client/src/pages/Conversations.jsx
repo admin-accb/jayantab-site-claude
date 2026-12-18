@@ -68,7 +68,7 @@ export default function Conversations() {
             )}
           </div>
           <div className="episode-grid">
-            {s.episodes.map((ep, i) => <Episode key={ep.date} ep={ep} n={i + 1} />)}
+            {s.episodes.map((ep, i) => <Episode key={ep.title} ep={ep} n={i + 1} />)}
           </div>
         </div>
       ))}
